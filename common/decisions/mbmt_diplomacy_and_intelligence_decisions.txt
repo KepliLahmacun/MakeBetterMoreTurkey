@@ -1,0 +1,438 @@
+#########################################################################
+# MakeBetterMoreTurkey - Foreign Diplomacy, Regional Pacts & Intelligence
+# Category: mbmt_diplomacy_and_intelligence_category
+#########################################################################
+
+mbmt_diplomacy_and_intelligence_category = {
+
+	# 1. EXPEDITED HATAY INTEGRATION (Hatay'ın Anavatana İltihakı)
+	mbmt_hatay_sancagi_iltihaki = {
+		icon = GFX_decision_generic_nationalism
+		allowed = {
+			original_tag = TUR
+		}
+		visible = {
+			original_tag = TUR
+			NOT = { 799 = { is_owned_by = TUR } }
+			NOT = { has_country_flag = mbmt_hatay_annexed }
+		}
+		available = {
+			has_political_power >= 50
+			has_stability >= 0.40
+			OR = {
+				has_completed_focus = TUR_the_hatay_issue
+				date > 1937.6.1
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = mbmt_hatay_annexed
+			799 = {
+				transfer_state_to = TUR
+				add_core_of = TUR
+			}
+			add_stability = 0.10
+			add_war_support = 0.05
+			news_event = { id = bftb_turkey.25 hours = 6 }
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	# 2. SAADABAD PACT MILITARY & ECONOMIC EXPANSION (Sadabat Savunma Paktı)
+	mbmt_sadabat_ittifaki_kurulusu = {
+		icon = GFX_decision_faction_tur_unaligned
+		allowed = {
+			original_tag = TUR
+		}
+		visible = {
+			original_tag = TUR
+			NOT = { has_country_flag = mbmt_sadabat_alliance_formed }
+		}
+		available = {
+			has_political_power >= 50
+			country_exists = PER
+			country_exists = IRQ
+			country_exists = AFG
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = mbmt_sadabat_alliance_formed
+			add_ideas = TUR_sadabat_ittifaki
+			add_fuel = 15000
+
+			PER = {
+				add_opinion_modifier = {
+					target = TUR
+					modifier = BFTB_balkan_pact_ally
+				}
+				give_guarantee = TUR
+			}
+			IRQ = {
+				add_opinion_modifier = {
+					target = TUR
+					modifier = BFTB_balkan_pact_ally
+				}
+				give_guarantee = TUR
+			}
+			AFG = {
+				add_opinion_modifier = {
+					target = TUR
+					modifier = BFTB_balkan_pact_ally
+				}
+				give_guarantee = TUR
+			}
+			give_guarantee = PER
+			give_guarantee = IRQ
+			give_guarantee = AFG
+		}
+		ai_will_do = {
+			factor = 90
+		}
+	}
+
+	# 3. BALKAN ENTENTE UNIFIED SECURITY (Balkan Paktı Savunma Çemberi)
+	mbmt_balkan_antanti_ortak_savunma = {
+		icon = GFX_decision_faction_tur_unaligned
+		allowed = {
+			original_tag = TUR
+		}
+		visible = {
+			original_tag = TUR
+			NOT = { has_country_flag = mbmt_balkan_antanti_strengthened }
+		}
+		available = {
+			has_political_power >= 50
+			country_exists = GRE
+			country_exists = ROM
+			country_exists = YUG
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = mbmt_balkan_antanti_strengthened
+			GRE = {
+				add_opinion_modifier = {
+					target = TUR
+					modifier = BFTB_balkan_pact_ally
+				}
+				give_guarantee = TUR
+			}
+			ROM = {
+				add_opinion_modifier = {
+					target = TUR
+					modifier = BFTB_balkan_pact_ally
+				}
+				give_guarantee = TUR
+			}
+			YUG = {
+				add_opinion_modifier = {
+					target = TUR
+					modifier = BFTB_balkan_pact_ally
+				}
+				give_guarantee = TUR
+			}
+			give_guarantee = GRE
+			give_guarantee = ROM
+			give_guarantee = YUG
+			add_stability = 0.05
+		}
+		ai_will_do = {
+			factor = 85
+		}
+	}
+
+	# 4. MONTEUX STRAITS FORTIFICATION (Boğazlar Muhafızlığı)
+	mbmt_bogazlar_tahkimat_ve_mayinlama = {
+		icon = GFX_decision_generic_coastal_fortification
+		allowed = {
+			original_tag = TUR
+		}
+		visible = {
+			original_tag = TUR
+			NOT = { has_country_flag = mbmt_straits_fortified }
+		}
+		available = {
+			has_political_power >= 40
+			has_full_control_of_state = 797
+			has_full_control_of_state = 798
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = mbmt_straits_fortified
+			797 = { # Istanbul
+				add_building_construction = {
+					type = coastal_bunker
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = anti_air_building
+					level = 2
+					instant_build = yes
+				}
+			}
+			798 = { # Çanakkale
+				add_building_construction = {
+					type = coastal_bunker
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = anti_air_building
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_ideas = TUR_bogazlar_muhafizligi
+			navy_experience = 25
+		}
+		ai_will_do = {
+			factor = 95
+		}
+	}
+
+	# 5. OPERATION CICERO (Çiçero Operasyonu - Elyesa Bazna & MAH)
+	mbmt_operasyon_cicero = {
+		icon = GFX_decision_generic_intelligence_operation
+		allowed = {
+			original_tag = TUR
+		}
+		visible = {
+			original_tag = TUR
+			NOT = { has_country_flag = mbmt_cicero_successful }
+		}
+		available = {
+			has_political_power >= 50
+			has_stability >= 0.50
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = mbmt_cicero_successful
+			add_ideas = TUR_cicero_istihbarat_agi
+			add_tech_bonus = {
+				name = cicero_electronics
+				bonus = 1.0
+				ahead_reduction = 1
+				uses = 2
+				category = electronics
+			}
+			add_tech_bonus = {
+				name = cicero_radar
+				bonus = 1.0
+				ahead_reduction = 1
+				uses = 1
+				category = radar_tech
+			}
+			add_political_power = 75
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	# 6. CLODIUS CHROMIUM-FOR-PANZERS ACCORD (Clodius Krom ve Panzer Anlaşması - 1941)
+	mbmt_clodius_krom_ve_tank_anlasmasi = {
+		icon = GFX_decision_generic_tank
+		allowed = {
+			original_tag = TUR
+		}
+		visible = {
+			original_tag = TUR
+			country_exists = GER
+			NOT = { has_war_with = GER }
+			NOT = { has_country_flag = mbmt_clodius_deal_done }
+		}
+		available = {
+			has_political_power >= 40
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = mbmt_clodius_deal_done
+			GER = {
+				add_opinion_modifier = {
+					target = TUR
+					modifier = BFTB_balkan_pact_ally
+				}
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_equipment_variant = {
+					name = "Panzer III Ausf. J (Alman İhracatı)"
+					type = medium_tank_chassis_1
+					parent_version = 0
+					modules = {
+						main_armament_slot = tank_small_cannon
+						turret_type_slot = tank_medium_three_man_tank_turret
+						suspension_type_slot = tank_torsion_bar_suspension
+						armor_type_slot = tank_welded_armor
+						engine_type_slot = tank_gasoline_engine
+					}
+					upgrades = {
+						tank_armor_upgrade = 2
+						tank_engine_upgrade = 2
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = medium_tank_chassis_1
+					variant_name = "Panzer III Ausf. J (Alman İhracatı)"
+					amount = 50
+					producer = GER
+				}
+			}
+			else = {
+				add_equipment_to_stockpile = {
+					type = medium_tank_equipment_1
+					amount = 50
+					producer = GER
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment_1
+				amount = 100
+				producer = GER
+			}
+			add_tech_bonus = {
+				name = german_armor_cooperation
+				bonus = 1.0
+				ahead_reduction = 1
+				uses = 1
+				category = armor
+			}
+		}
+		ai_will_do = {
+			factor = 90
+		}
+	}
+
+	# 7. ADANA YENICE CONFERENCE (Churchill & İnönü Zirvesi - 1943)
+	mbmt_adana_tren_gari_konferansi = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = {
+			original_tag = TUR
+		}
+		visible = {
+			original_tag = TUR
+			country_exists = ENG
+			NOT = { has_war_with = ENG }
+			date > 1939.9.1
+			NOT = { has_country_flag = mbmt_adana_conference_done }
+		}
+		available = {
+			has_political_power >= 40
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = mbmt_adana_conference_done
+			ENG = {
+				add_opinion_modifier = {
+					target = TUR
+					modifier = BFTB_balkan_pact_ally
+				}
+			}
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				create_equipment_variant = {
+					name = "Spitfire Mk. Vb (Türk Filosu)"
+					type = small_plane_airframe_1
+					parent_version = 0
+					modules = {
+						fixed_main_weapon_slot = aircraft_cannon_1_2x
+						engine_type_slot = engine_2_1x
+						special_type_slot_1 = empty
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = small_plane_airframe_1
+					variant_name = "Spitfire Mk. Vb (Türk Filosu)"
+					amount = 50
+					producer = ENG
+				}
+			}
+			else = {
+				add_equipment_to_stockpile = {
+					type = fighter1
+					amount = 50
+					producer = ENG
+				}
+			}
+			add_tech_bonus = {
+				name = british_radar_aid
+				bonus = 1.0
+				ahead_reduction = 1
+				uses = 1
+				category = radar_tech
+			}
+			add_political_power = 50
+		}
+		ai_will_do = {
+			factor = 90
+		}
+	}
+
+	# 8. PROCLAMATION OF THE GREATER TURKISH REPUBLIC (Büyük Türkiye Cumhuriyeti İlanı)
+	mbmt_buyuk_turkiye_ilani = {
+		icon = GFX_decision_generic_nationalism
+		allowed = {
+			original_tag = TUR
+		}
+		visible = {
+			original_tag = TUR
+			NOT = { has_country_flag = mbmt_greater_turkey_proclaimed }
+		}
+		available = {
+			has_political_power >= 50
+			OR = {
+				controls_state = 676 # Mosul
+				controls_state = 799 # Hatay
+				controls_state = 184 # Western Thrace
+				controls_state = 164 # Dodecanese
+				has_country_flag = TUR_bozkurt_doctrine_active
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = mbmt_greater_turkey_proclaimed
+			if = {
+				limit = { fascism > 0.25 }
+				set_cosmetic_tag = TUR_GREATER_TURKEY_fascism
+			}
+			else = {
+				set_cosmetic_tag = TUR_GREATER_TURKEY_neutrality
+			}
+			if = {
+				limit = { controls_state = 676 }
+				676 = { add_core_of = TUR }
+			}
+			if = {
+				limit = { controls_state = 799 }
+				799 = { add_core_of = TUR }
+			}
+			if = {
+				limit = { controls_state = 184 }
+				184 = { add_core_of = TUR }
+			}
+			if = {
+				limit = { controls_state = 164 }
+				164 = { add_core_of = TUR }
+			}
+			if = {
+				limit = { controls_state = 231 }
+				231 = { add_core_of = TUR }
+			}
+			add_stability = 0.15
+			add_war_support = 0.15
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+}

@@ -1,0 +1,561 @@
+#########################################################################
+# MakeBetterMoreTurkey - Permanent Resolution of 3 Core Crises
+# 1. Law No. 3115 (Constitutional Six Arrows)
+# 2. The Enemy Within (Traditionalist / Islamist Infiltration)
+# 3. Kurdish State Management (Eastern Anatolia Resistance)
+#########################################################################
+
+# -----------------------------------------------------------------------
+# 1. LAW NO. 3115 (CONSTITUTIONAL ARROWS)
+# Overriding vanilla whack-a-mole temporary decisions; replacing with GUI
+# and grand Kemalist Constitutional Capstone & Periodic Mobilization.
+# -----------------------------------------------------------------------
+TUR_the_constitutional_arrows_category = {
+
+	TUR_republicanism_decision = {
+		icon = tur_the_constitutional_arrows
+		allowed = { original_tag = TUR }
+		visible = { always = no }
+	}
+
+	TUR_secularism_decision = {
+		icon = tur_the_constitutional_arrows
+		allowed = { original_tag = TUR }
+		visible = { always = no }
+	}
+
+	TUR_populism_decision = {
+		icon = tur_the_constitutional_arrows
+		allowed = { original_tag = TUR }
+		visible = { always = no }
+	}
+
+	TUR_nationalism_decision = {
+		icon = tur_the_constitutional_arrows
+		allowed = { original_tag = TUR }
+		visible = { always = no }
+	}
+
+	TUR_etatism_decision = {
+		icon = tur_the_constitutional_arrows
+		allowed = { original_tag = TUR }
+		visible = { always = no }
+	}
+
+	TUR_reformism_decision = {
+		icon = tur_the_constitutional_arrows
+		allowed = { original_tag = TUR }
+		visible = { always = no }
+	}
+
+	# CAPSTONE: Triumph of the Kemalist Order
+	mbmt_tam_kemalist_hukuk_ve_nizam = {
+		icon = GFX_decision_generic_nationalism
+		allowed = {
+			original_tag = TUR
+		}
+		visible = {
+			has_completed_focus = TUR_ratify_the_six_arrows
+			NOT = { has_country_flag = mbmt_six_arrows_capstone_achieved }
+		}
+		available = {
+			has_political_power >= 50
+			check_variable = { TUR_arrow_cumhuriyet > 2 }
+			check_variable = { TUR_arrow_milliyet > 2 }
+			check_variable = { TUR_arrow_halk > 2 }
+			check_variable = { TUR_arrow_devlet > 2 }
+			check_variable = { TUR_arrow_laiklik > 2 }
+			check_variable = { TUR_arrow_inkilap > 2 }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = mbmt_six_arrows_capstone_achieved
+			add_stability = 0.10
+			add_war_support = 0.05
+			add_ideas = TUR_kemalist_nizam_zaferi
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	# REVOLUTIONARY DRIVE: Periodic push
+	mbmt_inkilapci_seferberlik = {
+		icon = GFX_decision_generic_propaganda
+		allowed = {
+			original_tag = TUR
+		}
+		visible = {
+			has_completed_focus = TUR_ratify_the_six_arrows
+		}
+		available = {
+			has_political_power >= 25
+			NOT = { has_country_flag = mbmt_inkilapci_hamle_cooldown }
+		}
+		cost = 25
+		days_remove = 90
+		fire_only_once = no
+		complete_effect = {
+			add_ideas = TUR_inkilapci_hamle_idea
+		}
+		remove_effect = {
+			remove_ideas = TUR_inkilapci_hamle_idea
+			hidden_effect = {
+				set_country_flag = {
+					flag = mbmt_inkilapci_hamle_cooldown
+					value = 1
+					days = 180
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 50
+		}
+	}
+}
+
+# -----------------------------------------------------------------------
+# 2. THE ENEMY WITHIN (TRADITIONALIST / ISLAMIST INFILTRATION)
+# -----------------------------------------------------------------------
+TUR_the_enemy_within = {
+
+	TUR_traditionalist_infiltration_mission = {
+		priority = 10
+		icon = tur_unifying_the_country
+		allowed = {
+			original_tag = TUR
+		}
+		available = {
+			NOT = { has_country_flag = mbmt_enemy_within_permanently_solved }
+			NOT = { 
+				any_owned_state = {
+					has_state_flag = TUR_ideological_battleground_state
+				}
+			}
+		}
+		highlight_states = {
+			highlight_states_trigger = { 
+				TUR_is_unaligned_state = yes
+			}
+		}
+		days_mission_timeout = 90
+		fire_only_once = no
+		activation = {
+			has_completed_focus = TUR_continue_the_policy_of_etatism
+			any_owned_state = {
+				has_state_flag = TUR_ideological_battleground_state
+			}
+			NOT = { 
+				OR = {
+					has_country_flag = mbmt_enemy_within_permanently_solved
+					has_country_flag = TUR_truce_with_government_called_flag 
+					has_country_flag = TUR_traditionalist_infiltration_cooldown
+				}
+			}
+		}
+		cancel_trigger = {
+			OR = {
+				has_country_flag = mbmt_enemy_within_permanently_solved
+				has_war = yes
+				has_country_flag = TUR_truce_with_government_called_flag
+				NOT = {
+					any_owned_state = {
+						has_state_flag = TUR_ideological_battleground_state
+					}
+				}
+			}
+		}
+		is_good = no
+		complete_effect = {}
+		timeout_effect = {
+			random_owned_controlled_state = {
+				limit = { 
+					has_state_flag = TUR_ideological_battleground_state
+				}
+				save_global_event_target_as = TUR_fundamentalist_state
+			} 
+			random_list = {
+				65 = {
+					modifier = {
+						factor = 1.00
+						event_target:TUR_fundamentalist_state = { has_dynamic_modifier = { modifier = islamist_opposition } }
+					}
+					modifier = {
+						factor = 25
+						OR = {
+							fascism > 0.5
+							communism > 0.5
+						}
+					}
+					TUR_placate_fundamentalist_state_effect = yes
+				}
+				45 = {
+					modifier = {
+						factor = 0.2
+						event_target:TUR_fundamentalist_state = { has_dynamic_modifier = { modifier = islamist_sedition } }
+					}
+					modifier = {
+						factor = 0.3
+						event_target:TUR_fundamentalist_state = { has_dynamic_modifier = { modifier = islamist_insurgency } }
+					}
+					TUR_upgrade_fundamentalist_defiance_effect = yes
+				}
+			}
+			hidden_effect = {
+				set_country_flag = {
+					flag = TUR_traditionalist_infiltration_cooldown
+					value = 1
+					days = 120
+				}
+			}
+		}
+		cancel_effect = {}
+	}
+
+	TUR_thwarting_traditionalist_infiltration = {
+		icon = generic_assassination
+		available = {
+			has_completed_focus = TUR_ratify_the_six_arrows
+		}
+		cost = TUR_counter_infiltration_cost?25
+		visible = {
+			NOT = { has_country_flag = mbmt_enemy_within_permanently_solved }
+			has_active_mission = TUR_traditionalist_infiltration_mission
+			NOT = {
+				OR = {
+					has_country_leader = {
+						character = TUR_adnan_menderes
+						ruling_only = yes
+					}
+					has_completed_focus = TUR_pivot_to_the_past
+				}
+			}
+		}
+		cancel_if_not_visible = yes
+		complete_effect = {
+			add_days_mission_timeout = {
+				mission = TUR_traditionalist_infiltration_mission
+				days = 30
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = { has_variable = TUR_counter_infiltration_cost }
+					}
+					set_variable = { TUR_counter_infiltration_cost = 50 }
+				}
+				else = {
+					add_to_variable = { var = TUR_counter_infiltration_cost value = 25 }
+				}
+			}
+		}
+	}
+
+	# PERMANENT SOLUTION A: Kemalist Laiklik ve Devrim Hukuku Fermanı
+	mbmt_devrim_kanunlari_ve_laiklik_fermani = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = {
+			original_tag = TUR
+		}
+		visible = {
+			original_tag = TUR
+			NOT = { has_country_flag = mbmt_enemy_within_permanently_solved }
+		}
+		available = {
+			has_political_power >= 75
+			has_stability >= 0.40
+			OR = {
+				check_variable = { TUR_arrow_laiklik > 2 }
+				has_completed_focus = TUR_ratify_the_six_arrows
+			}
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = mbmt_enemy_within_permanently_solved
+			every_owned_state = {
+				clr_state_flag = TUR_ideological_battleground_state
+				remove_dynamic_modifier = { modifier = islamist_opposition }
+				remove_dynamic_modifier = { modifier = islamist_sedition }
+				remove_dynamic_modifier = { modifier = islamist_insurgency }
+				remove_dynamic_modifier = { modifier = islamists_placated }
+			}
+			every_owned_state = {
+				limit = {
+					is_core_of = TUR
+				}
+				add_dynamic_modifier = { modifier = kemalist_loyalties }
+			}
+			add_stability = 0.10
+			add_ideas = TUR_laik_cumhuriyet_guvencesi
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	# PERMANENT SOLUTION B: İstiklâl Mahkemeleri ve Reaksiyon Tasfiyesi (Bozkurt / Hardline Path)
+	mbmt_bozkurt_istiklal_mahkemeleri = {
+		icon = GFX_decision_generic_military
+		allowed = {
+			original_tag = TUR
+		}
+		visible = {
+			original_tag = TUR
+			NOT = { has_country_flag = mbmt_enemy_within_permanently_solved }
+			OR = {
+				has_country_flag = TUR_bozkurt_doctrine_active
+				fascism > 0.25
+			}
+		}
+		available = {
+			has_political_power >= 50
+			has_command_power >= 15
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = mbmt_enemy_within_permanently_solved
+			add_command_power = -15
+			every_owned_state = {
+				clr_state_flag = TUR_ideological_battleground_state
+				remove_dynamic_modifier = { modifier = islamist_opposition }
+				remove_dynamic_modifier = { modifier = islamist_sedition }
+				remove_dynamic_modifier = { modifier = islamist_insurgency }
+				remove_dynamic_modifier = { modifier = islamists_placated }
+			}
+			every_owned_state = {
+				limit = {
+					is_core_of = TUR
+				}
+				add_dynamic_modifier = { modifier = kemalist_loyalties }
+			}
+			add_war_support = 0.15
+			add_ideas = TUR_bozkurt_asayis_nizami
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+}
+
+# -----------------------------------------------------------------------
+# 3. KURDISH STATE MANAGEMENT
+# -----------------------------------------------------------------------
+TUR_kurdish_state_management_category = {
+
+	TUR_kurdish_resistance_escalation_mission = {
+		priority = 9
+		icon = tur_unifying_the_country
+		allowed = {
+			original_tag = TUR
+		}
+		available = {
+			NOT = { has_country_flag = mbmt_kurdish_question_permanently_solved }
+			AND = {
+				350 = { is_core_of = TUR }
+				352 = { is_core_of = TUR }
+				353 = { is_core_of = TUR }
+				800 = { is_core_of = TUR }
+			}
+		}
+		days_mission_timeout = 80
+		fire_only_once = no
+		activation = {
+			NOT = { has_country_flag = mbmt_kurdish_question_permanently_solved }
+			any_owned_state = {
+				OR = {
+					has_dynamic_modifier = { modifier = kurdish_agitation }
+					has_dynamic_modifier = { modifier = kurdish_separatism }
+					has_dynamic_modifier = { modifier = kurdish_rebellion }
+				}
+			}
+			NOT = { 
+				OR = {
+					has_country_flag = TUR_truce_with_government_called_flag 
+					has_country_flag = TUR_traditionalist_infiltration_cooldown
+					has_country_flag = TUR_kurdish_resistance_cooldown
+				}
+			}
+		}
+		cancel_trigger = {
+			OR = {
+				has_country_flag = mbmt_kurdish_question_permanently_solved
+				has_war = yes
+				custom_trigger_tooltip = { 
+					tooltip = TUR_kurdish_modifiers_trigger_tt
+					OR = {
+						AND = {
+							350 = { is_core_of = TUR }
+							352 = { is_core_of = TUR }
+							353 = { is_core_of = TUR }
+							800 = { is_core_of = TUR }
+						}
+						AND = {
+							350 = { has_dynamic_modifier = { modifier = separatist_fatigue } }
+							352 = { has_dynamic_modifier = { modifier = separatist_fatigue } }
+							353 = { has_dynamic_modifier = { modifier = separatist_fatigue } }
+							800 = { has_dynamic_modifier = { modifier = separatist_fatigue } }
+						}
+					}
+				}
+			}
+		}
+		is_good = no
+		complete_effect = {}
+		timeout_effect = {
+			random_owned_state = {
+				limit = {
+					OR = {
+						has_dynamic_modifier = { modifier = kurdish_agitation }
+						has_dynamic_modifier = { modifier = kurdish_separatism }
+						has_dynamic_modifier = { modifier = kurdish_rebellion }
+					}
+				}
+				save_global_event_target_as = TUR_kurdish_state_event_target
+			}
+			random_list = {
+				88 = {
+					modifier = {
+						factor = 0.45
+						event_target:TUR_kurdish_state_event_target = { resistance > 50 }
+					}
+					event_target:TUR_kurdish_state_event_target = { 
+						TUR_agitate_kurdish_state_effect = yes
+					}
+				}
+				22 = {
+					modifier = {
+						factor = 0.25
+						event_target:TUR_kurdish_state_event_target = { compliance > 30 }
+					}
+					event_target:TUR_kurdish_state_event_target = {
+						add_compliance = -5
+						TUR_pacify_kurdish_state_effect = yes
+					}
+				}
+			}
+			set_country_flag = {
+				flag = TUR_kurdish_resistance_cooldown
+				value = 1
+				days = 90
+			}
+		}
+		cancel_effect = {}
+	}
+
+	# PERMANENT SOLUTION A: Doğu Anadolu İmar ve Millî Birlik Seferberliği
+	mbmt_dogu_kalkinma_ve_milli_birlik = {
+		icon = GFX_decision_generic_construction
+		allowed = {
+			original_tag = TUR
+		}
+		visible = {
+			original_tag = TUR
+			NOT = { has_country_flag = mbmt_kurdish_question_permanently_solved }
+		}
+		available = {
+			has_political_power >= 75
+			has_manpower >= 10000
+			OR = {
+				has_completed_focus = TUR_found_the_village_institutes
+				has_completed_focus = TUR_a_common_destiny_for_all_of_turkey
+				check_variable = { TUR_arrow_halk > 2 }
+			}
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = mbmt_kurdish_question_permanently_solved
+			add_manpower = -10000
+			add_stability = 0.10
+
+			every_owned_state = {
+				limit = {
+					OR = {
+						state = 350 # Diyarbakır
+						state = 352 # Hakkâri
+						state = 353 # Erzurum
+						state = 800 # Van
+					}
+				}
+				remove_dynamic_modifier = { modifier = kurdish_separatism }
+				remove_dynamic_modifier = { modifier = kurdish_agitation }
+				remove_dynamic_modifier = { modifier = kurdish_rebellion }
+				add_dynamic_modifier = { modifier = kemalist_loyalties }
+				set_compliance = 90
+				set_resistance = 0
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				if = {
+					limit = {
+						NOT = { is_core_of = TUR }
+					}
+					add_core_of = TUR
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	# PERMANENT SOLUTION B: Şark Asayiş ve Kesin Entegrasyon Harekâtı (Bozkurt / Hardline Path)
+	mbmt_bozkurt_sark_asayis_ve_iskan = {
+		icon = GFX_decision_generic_assassination
+		allowed = {
+			original_tag = TUR
+		}
+		visible = {
+			original_tag = TUR
+			NOT = { has_country_flag = mbmt_kurdish_question_permanently_solved }
+			OR = {
+				has_country_flag = TUR_bozkurt_doctrine_active
+				fascism > 0.25
+			}
+		}
+		available = {
+			has_political_power >= 50
+			has_command_power >= 25
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = mbmt_kurdish_question_permanently_solved
+			add_command_power = -25
+			add_war_support = 0.15
+
+			every_owned_state = {
+				limit = {
+					OR = {
+						state = 350 # Diyarbakır
+						state = 352 # Hakkâri
+						state = 353 # Erzurum
+						state = 800 # Van
+					}
+				}
+				remove_dynamic_modifier = { modifier = kurdish_separatism }
+				remove_dynamic_modifier = { modifier = kurdish_agitation }
+				remove_dynamic_modifier = { modifier = kurdish_rebellion }
+				add_dynamic_modifier = { modifier = kemalist_loyalties }
+				set_compliance = 80
+				set_resistance = 0
+				if = {
+					limit = {
+						NOT = { is_core_of = TUR }
+					}
+					add_core_of = TUR
+				}
+			}
+			add_ideas = TUR_dogu_asayis_guvencesi
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+}

@@ -1,0 +1,19 @@
+TUR_TURAN_neutrality = {
+	color = rgb { 227 10 23 }
+	color_ui = rgb { 227 10 23 }
+}
+
+TUR_TURAN_fascism = {
+	color = rgb { 227 10 23 }
+	color_ui = rgb { 227 10 23 }
+}
+
+TUR_TURAN_democratic = {
+	color = rgb { 227 10 23 }
+	color_ui = rgb { 227 10 23 }
+}
+
+TUR_TURAN_communism = {
+	color = rgb { 227 10 23 }
+	color_ui = rgb { 227 10 23 }
+}

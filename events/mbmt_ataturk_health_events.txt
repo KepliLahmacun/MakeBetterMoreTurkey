@@ -1,0 +1,201 @@
+# MakeBetterMoreTurkey - Ataturk Health & Treatment Events
+# Range: mbmt_health.1 -> mbmt_health.30
+
+add_namespace = mbmt_health
+
+# Intro Event: Health Signs and Medical Council (Fires after illness onset flag is set)
+country_event = {
+	id = mbmt_health.1
+	title = mbmt_health.1.t
+	desc = mbmt_health.1.d
+	picture = GFX_report_event_tur_ataturk_inonu_parliament
+
+	trigger = {
+		tag = TUR
+		has_country_flag = TUR_ataturk_getting_sickly
+		NOT = { has_country_flag = mbmt_health_crisis_initialized }
+		has_country_leader = { character = TUR_mustafa_kemal_ataturk }
+	}
+
+	mean_time_to_happen = {
+		days = 2
+	}
+
+	immediate = {
+		set_country_flag = mbmt_health_crisis_initialized
+		set_variable = { TUR_ataturk_health = 45 }
+		if = {
+			limit = {
+				has_character = TUR_mustafa_kemal_ataturk
+			}
+			TUR_mustafa_kemal_ataturk = {
+				set_portraits = {
+					civilian = {
+						large = "GFX_portrait_TUR_mustafa_kemal_ataturk_old"
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = mbmt_health.1.a
+		add_political_power = 25
+	}
+}
+
+# Specialist Arrival
+country_event = {
+	id = mbmt_health.2
+	title = mbmt_health.2.t
+	desc = mbmt_health.2.d
+	picture = GFX_report_event_tur_ataturk_writing_desk
+
+	is_triggered_only = yes
+
+	option = {
+		name = mbmt_health.2.a
+		add_stability = 0.05
+	}
+}
+
+# Critical Warning
+country_event = {
+	id = mbmt_health.5
+	title = mbmt_health.5.t
+	desc = mbmt_health.5.d
+	picture = GFX_report_event_tur_ataturk_death
+
+	is_triggered_only = yes
+
+	option = {
+		name = mbmt_health.5.a
+		add_political_power = -20
+	}
+}
+
+# CURE EVENT: Atatürk Completely Healed!
+country_event = {
+	id = mbmt_health.10
+	title = mbmt_health.10.t
+	desc = mbmt_health.10.d
+	picture = GFX_report_event_tur_ataturk_impassioned_speech
+
+	is_triggered_only = yes
+
+	immediate = {
+		log = "[GetLogRoot]: Atatürk cured successfully"
+		mbmt_cure_ataturk_complete_effect = yes
+	}
+
+	option = {
+		name = mbmt_health.10.a
+		ai_chance = { factor = 100 }
+		add_stability = 0.20
+		add_war_support = 0.20
+		add_political_power = 150
+		news_event = { id = mbmt_health.11 hours = 6 }
+	}
+}
+
+# World News Event: Atatürk Survives & Commands Turkey
+news_event = {
+	id = mbmt_health.11
+	title = mbmt_health.11.t
+	desc = mbmt_health.11.d
+	picture = GFX_news_event_turkey_affirms_interest_in_protecting_albania
+
+	is_triggered_only = yes
+
+	major = yes
+
+	option = {
+		name = mbmt_health.11.a
+		trigger = { tag = TUR }
+	}
+
+	option = {
+		name = mbmt_health.11.b
+		trigger = { NOT = { tag = TUR } }
+	}
+}
+
+# Fallback Historic Passing (if not cured by late 1938)
+country_event = {
+	id = mbmt_health.20
+	title = mbmt_health.20.t
+	desc = mbmt_health.20.d
+	picture = GFX_report_event_tur_ataturk_death
+
+	trigger = {
+		tag = TUR
+		date > 1938.11.9
+		has_country_leader = { character = TUR_mustafa_kemal_ataturk }
+		NOT = { has_country_flag = TUR_ataturk_cured_flag }
+		NOT = { has_country_flag = TUR_ataturk_died_flag }
+	}
+
+	mean_time_to_happen = {
+		days = 1
+	}
+
+	immediate = {
+		set_country_flag = TUR_ataturk_died_flag
+	}
+
+	option = {
+		name = mbmt_health.20.a
+		retire_country_leader = yes
+		add_stability = -0.10
+	}
+}
+
+# Vanilla Event Override to swap Ataturk portrait on illness onset
+country_event = {
+	id = bftb_turkey.133
+	title = bftb_turkey.133.t
+	desc = bftb_turkey.133.desc
+	picture = GFX_report_event_tur_ataturk_determined
+
+	trigger = {
+		original_tag = TUR
+		has_dlc = "Battle for the Bosporus"
+		has_country_leader = {
+			character = TUR_mustafa_kemal_ataturk
+			ruling_only = yes
+		}
+		date > 1937.01.01
+		date < 1939.14.08
+	}
+
+	fire_only_once = yes
+
+	mean_time_to_happen = { 
+		days = 90
+	}
+
+	immediate = {
+		hidden_effect = {
+			set_country_flag = TUR_ataturk_getting_sickly
+			set_variable = { var = TUR_ataturk_health_bar value = 3 }
+			if = {
+				limit = {
+					has_character = TUR_mustafa_kemal_ataturk
+				}
+				TUR_mustafa_kemal_ataturk = {
+					set_portraits = {
+						civilian = {
+							large = "GFX_portrait_TUR_mustafa_kemal_ataturk_old"
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = bftb_turkey.133.a
+		unlock_decision_category_tooltip = TUR_the_fading_father_category
+		country_event = { id = mbmt_health.1 days = 2 }
+	}
+}

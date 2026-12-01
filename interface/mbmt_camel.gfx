@@ -1,0 +1,20 @@
+spriteTypes = {
+
+	pdxmesh = {
+		name = "TUR_infantry_cavalry_camel_mesh"
+		file = "gfx/models/units/cavalry_camel.mesh"
+
+		animation = { id = "cavalry_idle"			type = "cavalry_camel_idle_animation" }
+		animation = { id = "cavalry_move"			type = "cavalry_camel_moving_animation" }
+
+		meshsettings = {
+			name = "cavalry_camel_cavalry_camelShape"
+			index = 0
+			texture_diffuse = "TUR_camel_diffuse.dds"
+			texture_normal = "TUR_camel_normal.dds"
+			texture_specular = "TUR_camel_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+}

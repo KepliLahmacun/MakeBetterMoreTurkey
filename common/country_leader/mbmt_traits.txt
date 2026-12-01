@@ -1,0 +1,49 @@
+leader_traits = {
+	TUR_ebedi_sef = {
+		random = no
+		stability_factor = 0.25
+		war_support_factor = 0.20
+		political_power_factor = 0.25
+		justify_war_goal_time = -0.25
+		army_core_attack_factor = 0.15
+		army_core_defence_factor = 0.15
+		industrial_capacity_factory = 0.10
+		mobilization_laws_cost_factor = -0.30
+		economy_cost_factor = -0.30
+	}
+
+	TUR_nuri_killigil_advisor_trait = {
+		random = no
+		industrial_capacity_factory = 0.05
+		equipment_bonus = {
+			infantry_weapons = {
+				build_cost_ic = -0.10
+			}
+			artillery = {
+				build_cost_ic = -0.10
+			}
+		}
+	}
+
+	TUR_nuri_demirag_industrialist_trait = {
+		random = no
+		production_speed_infrastructure_factor = 0.20
+		production_speed_industrial_complex_factor = 0.10
+		production_speed_rail_way_factor = 0.25
+	}
+
+	TUR_vecihi_hurkus_air_pioneer_trait = {
+		random = no
+		air_doctrine_cost_factor = -0.10
+		air_accidents_factor = -0.20
+		production_speed_air_base_factor = 0.20
+	}
+
+	TUR_recep_peker_kemalist_ideologue = {
+		random = no
+		fascism_drift = 0.05
+		neutrality_drift = 0.05
+		drift_defence_factor = 0.30
+		conscription_factor = 0.05
+	}
+}

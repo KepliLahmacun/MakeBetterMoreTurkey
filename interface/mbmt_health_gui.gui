@@ -1,0 +1,55 @@
+guiTypes = {
+
+	containerWindowType = {
+		name = "mbmt_ataturk_health_decision_ui_window"
+		position = { x = 0 y = 0 }
+		size = { width = 100% height = 135 }
+
+		iconType = {
+			name = "ataturk_health_portrait_icon"
+			spriteType = "GFX_idea_tur_mustafa_kemal_ataturk"
+			position = { x = 12 y = 15 }
+		}
+
+		instantTextBoxType = {
+			name = "ataturk_health_title"
+			position = { x = 90 y = 10 }
+			font = "hoi_18mbs"
+			text = "mbmt_ataturk_health_title_loc"
+			maxWidth = 390
+			maxHeight = 20
+			fixedsize = yes
+		}
+
+		instantTextBoxType = {
+			name = "ataturk_health_desc"
+			position = { x = 90 y = 32 }
+			font = "hoi_16mbs"
+			text = "mbmt_ataturk_health_desc_loc"
+			maxWidth = 390
+			maxHeight = 45
+			format = left
+		}
+
+		instantTextBoxType = {
+			name = "ataturk_health_value_display"
+			position = { x = 90 y = 80 }
+			font = "hoi_18mbs"
+			text = "mbmt_ataturk_health_value_loc"
+			maxWidth = 390
+			maxHeight = 25
+			format = left
+		}
+
+		instantTextBoxType = {
+			name = "ataturk_cure_threshold_text"
+			position = { x = 90 y = 105 }
+			font = "hoi_16mbs"
+			text = "mbmt_ataturk_cure_threshold_loc"
+			maxWidth = 390
+			maxHeight = 20
+			format = left
+		}
+	}
+
+}

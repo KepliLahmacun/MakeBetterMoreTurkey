@@ -1,0 +1,102 @@
+mbmt_init_ataturk_health_effect = {
+	if = {
+		limit = {
+			NOT = { has_variable = TUR_ataturk_health }
+		}
+		set_variable = { TUR_ataturk_health = 50 }
+	}
+}
+
+mbmt_increase_ataturk_health = {
+	mbmt_init_ataturk_health_effect = yes
+	add_to_variable = { TUR_ataturk_health = 15 }
+	clamp_variable = {
+		var = TUR_ataturk_health
+		min = 0
+		max = 100
+	}
+	custom_effect_tooltip = mbmt_ataturk_health_increase_tt
+	if = {
+		limit = {
+			check_variable = { TUR_ataturk_health > 99 }
+			NOT = { has_country_flag = TUR_ataturk_cured_flag }
+		}
+		country_event = { id = mbmt_health.10 days = 1 }
+	}
+}
+
+mbmt_decrease_ataturk_health = {
+	mbmt_init_ataturk_health_effect = yes
+	subtract_from_variable = { TUR_ataturk_health = 10 }
+	clamp_variable = {
+		var = TUR_ataturk_health
+		min = 0
+		max = 100
+	}
+	custom_effect_tooltip = mbmt_ataturk_health_decrease_tt
+	if = {
+		limit = {
+			check_variable = { TUR_ataturk_health < 16 }
+			NOT = { has_country_flag = TUR_ataturk_critical_notified }
+		}
+		set_country_flag = TUR_ataturk_critical_notified
+		country_event = { id = mbmt_health.5 days = 2 }
+	}
+}
+
+mbmt_cure_ataturk_complete_effect = {
+	set_country_flag = TUR_ataturk_cured_flag
+	clr_country_flag = TUR_ataturk_critical_notified
+	set_country_flag = TUR_can_form_bozkurt_doctrine
+	add_ideas = TUR_ataturk_ebedi_baskomutan
+	add_ideas = TUR_celik_irade
+
+	# Clear any vanilla fading father flags or events
+	set_country_flag = TUR_ataturk_survived_cirrhosis
+
+	# Trigger Super Event 1 (Ebedî Şef Ayağa Kalktı!)
+	set_variable = { MBMT_active_super_event_id = 1 }
+
+	# Promote / ensure military leader role & restore dynamic portraits & grant Ebedî Şef trait
+	if = {
+		limit = {
+			has_character = TUR_mustafa_kemal_ataturk
+		}
+		TUR_mustafa_kemal_ataturk = {
+			set_portraits = {
+				civilian = {
+					large = "GFX_portrait_TUR_mustafa_kemal_ataturk"
+				}
+				army = {
+					large = "GFX_portrait_TUR_mustafa_kemal_ataturk_military"
+				}
+			}
+			add_country_leader_role = {
+				ideology = despotism
+				traits = { TUR_ebedi_sef }
+				expire = "1965.1.1.1"
+			}
+			add_country_leader_role = {
+				ideology = fascism_ideology
+				traits = { TUR_ebedi_sef }
+				expire = "1965.1.1.1"
+			}
+			add_corps_commander_role = {
+				traits = { brilliant_strategist war_hero infantry_officer trait_cautious }
+				skill = 6
+				attack_skill = 5
+				defense_skill = 6
+				planning_skill = 6
+				logistics_skill = 5
+			}
+			add_field_marshal_role = {
+				traits = { brilliant_strategist offensive_doctrine defensive_doctrine charismatic }
+				skill = 6
+				attack_skill = 6
+				defense_skill = 6
+				planning_skill = 6
+				logistics_skill = 5
+			}
+		}
+	}
+}

@@ -1,0 +1,345 @@
+# ========================================================
+# MakeBetterMoreTurkey - Characters and Military Advisors
+# ========================================================
+characters = {
+
+	TUR_sakir_zumre = {
+		name = TUR_sakir_zumre
+		portraits = {
+			civilian = {
+				large = GFX_portrait_tur_celal_bayar
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUR_sakir_zumre_advisor
+			allowed = {
+				original_tag = TUR
+			}
+			traits = { war_industrialist }
+			cost = 100
+			ai_will_do = {
+				factor = 10
+			}
+		}
+	}
+
+	TUR_mahmut_esat_bozkurt = {
+		name = TUR_mahmut_esat_bozkurt
+		portraits = {
+			civilian = {
+				large = GFX_portrait_tur_mehmet_recep_peker
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUR_mahmut_esat_bozkurt_advisor
+			allowed = {
+				original_tag = TUR
+			}
+			visible = {
+				has_country_flag = TUR_bozkurt_doctrine_active
+			}
+			traits = { ideological_crusader }
+			cost = 100
+			ai_will_do = {
+				factor = 20
+			}
+		}
+	}
+
+	TUR_vecihi_hurkus = {
+		name = TUR_vecihi_hurkus
+		portraits = {
+			army = {
+				large = GFX_portrait_TUR_vecihi_hurkus
+				small = GFX_idea_tur_vecihi_hurkus
+			}
+		}
+		corps_commander = {
+			traits = { paratrooper trickster }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = theorist
+			idea_token = TUR_vecihi_hurkus_theorist
+			ledger = air
+			allowed = {
+				original_tag = TUR
+			}
+			traits = {
+				air_warfare_theorist
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 20
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = TUR_vecihi_hurkus_air_chief
+			allowed = {
+				original_tag = TUR
+			}
+			traits = { air_chief_ground_support_2 TUR_vecihi_hurkus_air_pioneer_trait }
+			cost = 100
+			ai_will_do = {
+				factor = 15
+			}
+		}
+	}
+
+	TUR_sukru_ali_ogel = {
+		name = TUR_sukru_ali_ogel
+		portraits = {
+			civilian = {
+				large = GFX_portrait_tur_kazim_orbay
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUR_sukru_ali_ogel_advisor
+			allowed = {
+				original_tag = TUR
+			}
+			traits = { head_of_intelligence }
+			cost = 100
+			ai_will_do = {
+				factor = 10
+			}
+		}
+	}
+
+	TUR_ihsan_nuri = {
+		name = TUR_ihsan_nuri
+		portraits = {
+			army = {
+				small = "GFX_idea_KUR_ihsan_nuri"
+				large = GFX_portrait_tur_cemil_cahit_toydemir
+			}
+		}
+		corps_commander = {
+			traits = { mountain_specialist skirmisher }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 2
+		}
+		advisor = {
+			slot = high_command
+			idea_token = TUR_ihsan_nuri_advisor
+			allowed = {
+				original_tag = TUR
+			}
+			visible = {
+				has_country_flag = mbmt_kurdish_question_permanently_solved
+			}
+			traits = { army_commando_2 }
+			cost = 100
+			ai_will_do = {
+				factor = 10
+			}
+		}
+	}
+
+	TUR_fakhri_pasha = {
+		name = TUR_fakhri_pasha
+		portraits = {
+			army = {
+				large = "GFX_portrait_TUR_fakhri_pasha"
+				small = "GFX_portrait_TUR_fakhri_pasha_small"
+			}
+		}
+		corps_commander = {
+			traits = { brilliant_strategist trait_cautious fortress_buster hill_fighter desert_fox }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 5
+			planning_skill = 4
+			logistics_skill = 4
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = TUR_fakhri_pasha_chief
+			allowed = {
+				original_tag = TUR
+			}
+			traits = {
+				army_chief_offensive_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 15
+			}
+		}
+	}
+
+	TUR_halil_kut = {
+		name = TUR_halil_kut
+		portraits = {
+			army = {
+				large = "GFX_portrait_tur_ahmet_fevzi_pasha"
+				small = "GFX_idea_tur_halil_kut"
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer organizer logistics_wizard }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 4
+		}
+		advisor = {
+			slot = high_command
+			idea_token = TUR_halil_kut_high_command
+			ledger = army
+			allowed = {
+				original_tag = TUR
+			}
+			traits = {
+				army_logistics_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 15
+			}
+		}
+	}
+
+	TUR_ruzi_nazar = {
+		name = TUR_ruzi_nazar
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_tur_ruzi_nazar"
+				small = "GFX_idea_tur_ruzi_nazar"
+			}
+			army = {
+				large = "GFX_portrait_tur_ruzi_nazar"
+				small = "GFX_idea_tur_ruzi_nazar"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUR_ruzi_nazar_advisor
+			allowed = {
+				original_tag = TUR
+			}
+			traits = {
+				ideological_crusader
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 15
+			}
+		}
+	}
+
+	TUR_hazi_aslanov = {
+		name = TUR_hazi_aslanov
+		portraits = {
+			army = {
+				large = "GFX_portrait_sov_hazi_aslanov"
+				small = "GFX_idea_tur_hazi_aslanov"
+			}
+		}
+		corps_commander = {
+			traits = { armor_officer panzer_leader cavalry_officer trickster }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 4
+		}
+		advisor = {
+			slot = high_command
+			idea_token = TUR_hazi_aslanov_advisor
+			ledger = army
+			allowed = {
+				original_tag = TUR
+			}
+			traits = {
+				army_armor_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 20
+			}
+		}
+	}
+
+	TUR_mehmet_esat_pasha = {
+		name = TUR_mehmet_esat_pasha
+		portraits = {
+			army = {
+				large = "GFX_portrait_tur_mehmed_esad_pasha"
+				small = "GFX_idea_tur_mehmet_esat_pasha"
+			}
+			civilian = {
+				large = "GFX_portrait_tur_mehmed_esad_pasha"
+			}
+		}
+		corps_commander = {
+			traits = { war_hero inflexible_strategist media_personality trickster hill_fighter }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 5
+			planning_skill = 4
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = TUR_mehmet_esat_pasha_advisor
+			ledger = army
+			allowed = {
+				original_tag = TUR
+			}
+			traits = {
+				army_defense_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 15
+			}
+		}
+	}
+
+	TUR_ali_ihsan_sabis = {
+		name = TUR_ali_ihsan_sabis
+		portraits = {
+			army = {
+				small = "GFX_idea_tur_ali_ihsan_sabis"
+				large = "GFX_portrait_tur_ali_ihsan_sabis"
+			}
+		}
+		corps_commander = {
+			traits = { fortress_buster trait_cautious cavalry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 4
+		}
+		advisor = {
+			slot = high_command
+			idea_token = TUR_ali_ihsan_sabis_advisor
+			ledger = army
+			allowed = {
+				original_tag = TUR
+			}
+			traits = {
+				army_logistics_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 15
+			}
+		}
+	}
+
+}

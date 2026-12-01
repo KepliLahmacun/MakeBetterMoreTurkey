@@ -1,0 +1,109 @@
+mbmt_init_six_arrows_effect = {
+	if = {
+		limit = { NOT = { has_variable = TUR_arrow_cumhuriyet } }
+		set_variable = { TUR_arrow_cumhuriyet = 1 }
+	}
+	if = {
+		limit = { NOT = { has_variable = TUR_arrow_milliyet } }
+		set_variable = { TUR_arrow_milliyet = 1 }
+	}
+	if = {
+		limit = { NOT = { has_variable = TUR_arrow_halk } }
+		set_variable = { TUR_arrow_halk = 1 }
+	}
+	if = {
+		limit = { NOT = { has_variable = TUR_arrow_devlet } }
+		set_variable = { TUR_arrow_devlet = 1 }
+	}
+	if = {
+		limit = { NOT = { has_variable = TUR_arrow_laiklik } }
+		set_variable = { TUR_arrow_laiklik = 1 }
+	}
+	if = {
+		limit = { NOT = { has_variable = TUR_arrow_inkilap } }
+		set_variable = { TUR_arrow_inkilap = 1 }
+	}
+	if = {
+		limit = { NOT = { has_idea = TUR_alti_ok_kemalizm_idea } }
+		add_ideas = TUR_alti_ok_kemalizm_idea
+	}
+}
+
+mbmt_upgrade_cumhuriyet_effect = {
+	mbmt_init_six_arrows_effect = yes
+	add_political_power = -35
+	add_to_variable = { TUR_arrow_cumhuriyet = 1 }
+	add_stability = 0.04
+	custom_effect_tooltip = mbmt_upgrade_cumhuriyet_tt
+}
+
+mbmt_upgrade_milliyet_effect = {
+	mbmt_init_six_arrows_effect = yes
+	add_political_power = -35
+	add_to_variable = { TUR_arrow_milliyet = 1 }
+	add_war_support = 0.04
+	custom_effect_tooltip = mbmt_upgrade_milliyet_tt
+}
+
+mbmt_upgrade_halk_effect = {
+	mbmt_init_six_arrows_effect = yes
+	add_political_power = -35
+	add_to_variable = { TUR_arrow_halk = 1 }
+	add_stability = 0.02
+	custom_effect_tooltip = mbmt_upgrade_halk_tt
+}
+
+mbmt_upgrade_devlet_effect = {
+	mbmt_init_six_arrows_effect = yes
+	add_political_power = -35
+	add_to_variable = { TUR_arrow_devlet = 1 }
+	custom_effect_tooltip = mbmt_upgrade_devlet_tt
+	if = {
+		limit = {
+			check_variable = { TUR_arrow_devlet > 2 }
+			NOT = { has_country_flag = mbmt_devlet_factory_1 }
+		}
+		set_country_flag = mbmt_devlet_factory_1
+		random_owned_controlled_state = {
+			limit = { is_core_of = ROOT }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+}
+
+mbmt_upgrade_laiklik_effect = {
+	mbmt_init_six_arrows_effect = yes
+	add_political_power = -35
+	add_to_variable = { TUR_arrow_laiklik = 1 }
+	custom_effect_tooltip = mbmt_upgrade_laiklik_tt
+	# Cleanse fundamentalist unrest as secularism solidifies
+	if = {
+		limit = { check_variable = { TUR_arrow_laiklik > 1 } }
+		every_owned_state = {
+			limit = { has_dynamic_modifier = { modifier = islamist_sedition } }
+			remove_dynamic_modifier = { modifier = islamist_sedition }
+			add_dynamic_modifier = { modifier = kemalist_loyalties }
+		}
+	}
+	if = {
+		limit = { check_variable = { TUR_arrow_laiklik > 3 } }
+		every_owned_state = {
+			limit = { has_dynamic_modifier = { modifier = islamist_opposition } }
+			remove_dynamic_modifier = { modifier = islamist_opposition }
+			add_dynamic_modifier = { modifier = kemalist_loyalties }
+		}
+	}
+}
+
+mbmt_upgrade_inkilap_effect = {
+	mbmt_init_six_arrows_effect = yes
+	add_political_power = -35
+	add_to_variable = { TUR_arrow_inkilap = 1 }
+	add_stability = 0.02
+	custom_effect_tooltip = mbmt_upgrade_inkilap_tt
+}

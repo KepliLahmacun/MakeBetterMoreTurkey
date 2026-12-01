@@ -1,0 +1,123 @@
+mbmt_regional_pacification_category = {
+
+	mbmt_dogu_anadolu_imar_paketi = {
+		icon = GFX_decision_generic_construction
+		available = {
+			has_political_power >= 75
+			has_manpower >= 10000
+		}
+		visible = {
+			original_tag = TUR
+			NOT = { has_country_flag = mbmt_dogu_huzur_tamamlandi }
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = mbmt_dogu_huzur_tamamlandi
+			add_manpower = -10000
+			add_stability = 0.10
+
+			every_owned_state = {
+				limit = {
+					OR = {
+						state = 350 # Diyarbakır
+						state = 352 # Hakkâri
+						state = 353 # Erzurum
+						state = 800 # Van
+					}
+				}
+				remove_dynamic_modifier = { modifier = kurdish_separatism }
+				remove_dynamic_modifier = { modifier = kurdish_agitation }
+				add_dynamic_modifier = { modifier = kemalist_loyalties }
+				set_compliance = 80
+				set_resistance = 0
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	mbmt_trakya_ve_bogazlar_tahkimat_paketi = {
+		icon = GFX_decision_generic_coastal_fortification
+		available = {
+			has_political_power >= 50
+		}
+		visible = {
+			original_tag = TUR
+			NOT = { has_country_flag = mbmt_cakmak_tahkimat_tamam }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = mbmt_cakmak_tahkimat_tamam
+			add_war_support = 0.05
+			341 = { # Edirne / Çakmak Hattı
+				add_building_construction = {
+					type = bunker
+					level = 3
+					instant_build = yes
+				}
+			}
+			797 = { # Istanbul Boğazı
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = coastal_bunker
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 90
+		}
+	}
+
+	mbmt_koy_enstituleri_yayilma_programi = {
+		icon = GFX_decision_generic_operation
+		available = {
+			has_political_power >= 50
+			has_idea = TUR_koy_enstituleri_idea
+		}
+		visible = {
+			original_tag = TUR
+			has_idea = TUR_koy_enstituleri_idea
+			NOT = { has_country_flag = mbmt_koy_enstituleri_genisledi }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = mbmt_koy_enstituleri_genisledi
+			add_stability = 0.05
+			49 = { # Ankara
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			346 = { # Konya
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 80
+		}
+	}
+}

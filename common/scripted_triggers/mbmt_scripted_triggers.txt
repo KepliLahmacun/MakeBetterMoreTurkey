@@ -1,0 +1,13 @@
+mbmt_ataturk_is_alive_and_cured = {
+	has_country_leader = { character = TUR_mustafa_kemal_ataturk }
+	has_country_flag = TUR_ataturk_cured_flag
+	NOT = { has_country_flag = TUR_ataturk_died_flag }
+}
+
+mbmt_ataturk_can_be_treated = {
+	has_country_leader = { character = TUR_mustafa_kemal_ataturk }
+	has_country_flag = TUR_ataturk_getting_sickly
+	NOT = { has_country_flag = TUR_ataturk_cured_flag }
+	NOT = { has_country_flag = TUR_ataturk_died_flag }
+	check_variable = { TUR_ataturk_health < 100 }
+}

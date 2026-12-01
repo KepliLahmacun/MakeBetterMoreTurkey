@@ -1,0 +1,15 @@
+scripted_gui = {
+
+	mbmt_ataturk_health_decision_ui = {
+		context_type = decision_category
+		window_name = "mbmt_ataturk_health_decision_ui_window"
+
+		visible = {
+			has_country_leader = { character = TUR_mustafa_kemal_ataturk }
+			has_country_flag = TUR_ataturk_getting_sickly
+			NOT = { has_country_flag = TUR_ataturk_cured_flag }
+			NOT = { has_country_flag = TUR_ataturk_died_flag }
+		}
+	}
+
+}

@@ -1,0 +1,61 @@
+# MakeBetterMoreTurkey - Six Arrows Scripted GUI
+scripted_gui = {
+
+	mbmt_six_arrows_decision_ui = {
+		context_type = decision_category
+		window_name = "mbmt_six_arrows_decision_ui_window"
+
+		visible = {
+			has_completed_focus = TUR_ratify_the_six_arrows
+		}
+
+		effects = {
+			mbmt_upgrade_cumhuriyet_click = {
+				mbmt_upgrade_cumhuriyet_effect = yes
+			}
+			mbmt_upgrade_milliyet_click = {
+				mbmt_upgrade_milliyet_effect = yes
+			}
+			mbmt_upgrade_halk_click = {
+				mbmt_upgrade_halk_effect = yes
+			}
+			mbmt_upgrade_devlet_click = {
+				mbmt_upgrade_devlet_effect = yes
+			}
+			mbmt_upgrade_laiklik_click = {
+				mbmt_upgrade_laiklik_effect = yes
+			}
+			mbmt_upgrade_inkilap_click = {
+				mbmt_upgrade_inkilap_effect = yes
+			}
+		}
+
+		triggers = {
+			mbmt_can_upgrade_cumhuriyet = {
+				has_political_power >= 35
+				check_variable = { TUR_arrow_cumhuriyet < 5 }
+			}
+			mbmt_can_upgrade_milliyet = {
+				has_political_power >= 35
+				check_variable = { TUR_arrow_milliyet < 5 }
+			}
+			mbmt_can_upgrade_halk = {
+				has_political_power >= 35
+				check_variable = { TUR_arrow_halk < 5 }
+			}
+			mbmt_can_upgrade_devlet = {
+				has_political_power >= 35
+				check_variable = { TUR_arrow_devlet < 5 }
+			}
+			mbmt_can_upgrade_laiklik = {
+				has_political_power >= 35
+				check_variable = { TUR_arrow_laiklik < 5 }
+			}
+			mbmt_can_upgrade_inkilap = {
+				has_political_power >= 35
+				check_variable = { TUR_arrow_inkilap < 5 }
+			}
+		}
+	}
+
+}

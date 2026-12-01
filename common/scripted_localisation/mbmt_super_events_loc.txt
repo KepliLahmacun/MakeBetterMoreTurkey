@@ -1,0 +1,107 @@
+defined_text = {
+	name = GetMBMTSuperEventTitle
+	text = {
+		trigger = { check_variable = { MBMT_active_super_event_id = 1 } }
+		localization_key = MBMT_SE_1_ATATURK_T
+	}
+	text = {
+		trigger = { check_variable = { MBMT_active_super_event_id = 2 } }
+		localization_key = MBMT_SE_2_BOZKURT_T
+	}
+	text = {
+		trigger = { check_variable = { MBMT_active_super_event_id = 3 } }
+		localization_key = MBMT_SE_3_MISAK_T
+	}
+	text = {
+		trigger = { check_variable = { MBMT_active_super_event_id = 4 } }
+		localization_key = MBMT_SE_4_DOGU_T
+	}
+	text = {
+		trigger = { check_variable = { MBMT_active_super_event_id = 5 } }
+		localization_key = MBMT_SE_5_TURAN_T
+	}
+	text = {
+		localization_key = MBMT_SE_1_ATATURK_T
+	}
+}
+
+defined_text = {
+	name = GetMBMTSuperEventQuote
+	text = {
+		trigger = { check_variable = { MBMT_active_super_event_id = 1 } }
+		localization_key = MBMT_SE_1_ATATURK_Q
+	}
+	text = {
+		trigger = { check_variable = { MBMT_active_super_event_id = 2 } }
+		localization_key = MBMT_SE_2_BOZKURT_Q
+	}
+	text = {
+		trigger = { check_variable = { MBMT_active_super_event_id = 3 } }
+		localization_key = MBMT_SE_3_MISAK_Q
+	}
+	text = {
+		trigger = { check_variable = { MBMT_active_super_event_id = 4 } }
+		localization_key = MBMT_SE_4_DOGU_Q
+	}
+	text = {
+		trigger = { check_variable = { MBMT_active_super_event_id = 5 } }
+		localization_key = MBMT_SE_5_TURAN_Q
+	}
+	text = {
+		localization_key = MBMT_SE_1_ATATURK_Q
+	}
+}
+
+defined_text = {
+	name = GetMBMTSuperEventButton
+	text = {
+		trigger = { check_variable = { MBMT_active_super_event_id = 1 } }
+		localization_key = MBMT_SE_1_ATATURK_A
+	}
+	text = {
+		trigger = { check_variable = { MBMT_active_super_event_id = 2 } }
+		localization_key = MBMT_SE_2_BOZKURT_A
+	}
+	text = {
+		trigger = { check_variable = { MBMT_active_super_event_id = 3 } }
+		localization_key = MBMT_SE_3_MISAK_A
+	}
+	text = {
+		trigger = { check_variable = { MBMT_active_super_event_id = 4 } }
+		localization_key = MBMT_SE_4_DOGU_A
+	}
+	text = {
+		trigger = { check_variable = { MBMT_active_super_event_id = 5 } }
+		localization_key = MBMT_SE_5_TURAN_A
+	}
+	text = {
+		localization_key = MBMT_SE_1_ATATURK_A
+	}
+}
+
+defined_text = {
+	name = GetMBMTSuperEventImage
+	text = {
+		trigger = { check_variable = { MBMT_active_super_event_id = 1 } }
+		localization_key = GFX_mbmt_se_1_ataturk
+	}
+	text = {
+		trigger = { check_variable = { MBMT_active_super_event_id = 2 } }
+		localization_key = GFX_mbmt_se_2_bozkurt
+	}
+	text = {
+		trigger = { check_variable = { MBMT_active_super_event_id = 3 } }
+		localization_key = GFX_mbmt_se_3_misak
+	}
+	text = {
+		trigger = { check_variable = { MBMT_active_super_event_id = 4 } }
+		localization_key = GFX_mbmt_se_4_dogu_seferi
+	}
+	text = {
+		trigger = { check_variable = { MBMT_active_super_event_id = 5 } }
+		localization_key = GFX_mbmt_se_5_turan
+	}
+	text = {
+		localization_key = GFX_mbmt_se_1_ataturk
+	}
+}

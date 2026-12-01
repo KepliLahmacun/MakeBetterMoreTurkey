@@ -1,0 +1,15 @@
+spriteTypes = {
+
+	# Unused/Cut Aged & Sick Ataturk Portrait restored
+	spriteType = {
+		name = "GFX_portrait_TUR_mustafa_kemal_ataturk_old"
+		texturefile = "gfx/leaders/TUR/Portrait_Turkey_Mustafa_Kemal_Ataturk_Old.dds"
+	}
+
+	# Unused/Cut Turkish Faction & Alliance Decision Icon restored
+	spriteType = {
+		name = "GFX_decision_faction_tur_unaligned"
+		texturefile = "gfx/interface/decisions/decision_faction_tur_unaligned.dds"
+	}
+
+}

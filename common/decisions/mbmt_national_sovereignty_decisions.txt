@@ -1,0 +1,358 @@
+#########################################################################
+# MakeBetterMoreTurkey - National Sovereignty & Industrial Miracle Decisions
+# Category: mbmt_national_sovereignty_category
+#########################################################################
+
+mbmt_national_sovereignty_category = {
+
+	# 1. LIQUIDATION OF OTTOMAN PUBLIC DEBT (Düyun-u Umumiye)
+	mbmt_duyun_u_umumiye_tasfiyesi = {
+		icon = GFX_decision_generic_bank
+		allowed = {
+			original_tag = TUR
+		}
+		visible = {
+			original_tag = TUR
+			has_idea = TUR_debt_council
+		}
+		available = {
+			has_political_power >= 60
+			has_stability >= 0.45
+		}
+		cost = 60
+		fire_only_once = yes
+		complete_effect = {
+			remove_ideas = TUR_debt_council
+			add_political_power = 25
+			add_stability = 0.05
+			set_country_flag = mbmt_debt_council_liquidated
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	# 2. ALPHABET REFORM & LITERACY DRIVE (Millet Mektepleri)
+	mbmt_harf_inkilabi_ve_millet_mektepleri = {
+		icon = GFX_decision_generic_education
+		allowed = {
+			original_tag = TUR
+		}
+		visible = {
+			original_tag = TUR
+			has_idea = TUR_widespread_illiteracy_idea
+		}
+		available = {
+			has_political_power >= 50
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			remove_ideas = TUR_widespread_illiteracy_idea
+			add_ideas = TUR_harf_inkilabi_aydinlanmasi
+			add_stability = 0.05
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	# 3. MILITARY REORGANIZATION (Erkân-ı Harbiye Reformu)
+	mbmt_erkan_i_harbiye_modernizasyonu = {
+		icon = GFX_decision_generic_military
+		allowed = {
+			original_tag = TUR
+		}
+		visible = {
+			original_tag = TUR
+			OR = {
+				has_idea = TUR_disorganised_armed_forces
+				has_idea = TUR_disorganised_armed_forces_1
+				has_idea = TUR_disorganised_armed_forces_2
+				has_idea = TUR_disorganised_armed_forces_3
+				has_idea = TUR_disorganised_armed_forces_4
+				has_idea = TUR_disorganised_armed_forces_5
+				has_idea = TUR_disorganised_armed_forces_6
+			}
+		}
+		available = {
+			has_political_power >= 50
+			has_command_power >= 20
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_command_power = -20
+			remove_ideas = TUR_disorganised_armed_forces
+			remove_ideas = TUR_disorganised_armed_forces_1
+			remove_ideas = TUR_disorganised_armed_forces_2
+			remove_ideas = TUR_disorganised_armed_forces_3
+			remove_ideas = TUR_disorganised_armed_forces_4
+			remove_ideas = TUR_disorganised_armed_forces_5
+			remove_ideas = TUR_disorganised_armed_forces_6
+			add_ideas = TUR_ordunun_modernlesmesi
+			army_experience = 25
+			add_war_support = 0.05
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	# 4. KARABÜK IRON AND STEEL COMPLEX (Karabük Demir Çelik Tesisleri - 1937)
+	mbmt_karabuk_demir_celik_fabrikasi = {
+		icon = GFX_decision_generic_factory
+		allowed = {
+			original_tag = TUR
+		}
+		visible = {
+			original_tag = TUR
+			NOT = { has_country_flag = mbmt_karabuk_founded }
+		}
+		available = {
+			has_political_power >= 65
+			num_of_civilian_factories >= 8
+		}
+		cost = 65
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = mbmt_karabuk_founded
+			356 = { # Zonguldak / Karabük
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+				add_resource = {
+					type = steel
+					amount = 16
+					state = 356
+				}
+			}
+			add_ideas = TUR_karabuk_demir_celik_ruhu
+		}
+		ai_will_do = {
+			factor = 95
+		}
+	}
+
+	# 5. DİVRİĞİ IRON MINE EXPLOITATION (Divriği Demir Madeni)
+	mbmt_divrigi_demir_madeni = {
+		icon = GFX_decision_generic_exploit_mines
+		allowed = {
+			original_tag = TUR
+		}
+		visible = {
+			original_tag = TUR
+			has_country_flag = mbmt_karabuk_founded
+			NOT = { has_country_flag = mbmt_divrigi_exploited }
+		}
+		available = {
+			has_political_power >= 40
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = mbmt_divrigi_exploited
+			349 = { # Sivas / Divriği
+				add_resource = {
+					type = steel
+					amount = 12
+					state = 349
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 90
+		}
+	}
+
+	# 6. KIRIKKALE MUNITIONS & ORDNANCE COMPLEX
+	mbmt_kirikkale_silah_ve_muhimmat_sanayii = {
+		icon = GFX_decision_generic_munitions
+		allowed = {
+			original_tag = TUR
+		}
+		visible = {
+			original_tag = TUR
+			NOT = { has_country_flag = mbmt_kirikkale_expanded }
+		}
+		available = {
+			has_political_power >= 50
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = mbmt_kirikkale_expanded
+			49 = { # Ankara / Kırıkkale
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 2500
+				producer = TUR
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment_1
+				amount = 120
+				producer = TUR
+			}
+		}
+		ai_will_do = {
+			factor = 90
+		}
+	}
+
+	# 7. MOSUL-KIRKUK PETROLEUM INTEGRATION (Musul-Kerkük Petrol İdaresi)
+	mbmt_musul_kerkuk_petrol_idaresi = {
+		icon = GFX_decision_oil
+		allowed = {
+			original_tag = TUR
+		}
+		visible = {
+			original_tag = TUR
+			controls_state = 676 # Mosul
+			NOT = { has_country_flag = mbmt_mosul_petroleum_integrated }
+		}
+		available = {
+			has_political_power >= 40
+			controls_state = 676
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = mbmt_mosul_petroleum_integrated
+			676 = {
+				add_core_of = TUR
+				add_resource = {
+					type = oil
+					amount = 24
+					state = 676
+				}
+				add_building_construction = {
+					type = fuel_silo
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_stability = 0.05
+			add_fuel = 25000
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	# 8. ERGANİ COPPER & GÜLEMAN CHROMIUM MINING (Ergani Bakır ve Güleman Krom İşletmeleri)
+	mbmt_ergani_bakir_ve_guleman_krom_isletmeleri = {
+		icon = GFX_decision_generic_construction
+		allowed = {
+			original_tag = TUR
+		}
+		visible = {
+			original_tag = TUR
+			controls_state = 349 # Diyarbakir / Elazig
+			NOT = { has_country_flag = mbmt_ergani_guleman_developed }
+		}
+		available = {
+			has_political_power >= 40
+			controls_state = 349
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = mbmt_ergani_guleman_developed
+			349 = {
+				add_resource = {
+					type = chromium
+					amount = 28
+					state = 349
+				}
+				add_resource = {
+					type = steel
+					amount = 12
+					state = 349
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_stability = 0.05
+		}
+		ai_will_do = {
+			factor = 95
+		}
+	}
+
+	# 9. RAMAN MOUNTAIN DOMESTIC OIL DISCOVERY (Raman Dağı Petrol Sondajı)
+	mbmt_raman_dagi_petrol_sondaji = {
+		icon = GFX_decision_oil
+		allowed = {
+			original_tag = TUR
+		}
+		visible = {
+			original_tag = TUR
+			controls_state = 354 # Batman / Siirt / Mardin
+			NOT = { has_country_flag = mbmt_raman_oil_discovered }
+		}
+		available = {
+			has_political_power >= 50
+			controls_state = 354
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = mbmt_raman_oil_discovered
+			354 = {
+				add_resource = {
+					type = oil
+					amount = 18
+					state = 354
+				}
+				add_building_construction = {
+					type = fuel_silo
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_fuel = 15000
+			add_stability = 0.05
+		}
+		ai_will_do = {
+			factor = 90
+		}
+	}
+}

@@ -1,0 +1,229 @@
+guiTypes = {
+
+	containerWindowType = {
+		name = "mbmt_six_arrows_decision_ui_window"
+		position = { x = 0 y = 0 }
+		size = { width = 100% height = 215 }
+
+		# Header text
+		instantTextBoxType = {
+			name = "mbmt_six_arrows_header"
+			position = { x = 15 y = 5 }
+			font = "hoi_18mbs"
+			text = "mbmt_six_arrows_header_loc"
+			maxWidth = 480
+			maxHeight = 20
+			fixedsize = yes
+		}
+
+		# Arrow 1: Cumhuriyetçilik
+		containerWindowType = {
+			name = "arrow_cumhuriyet_box"
+			position = { x = 10 y = 30 }
+			size = { width = 75 height = 85 }
+
+			instantTextBoxType = {
+				name = "cumhuriyet_title"
+				position = { x = 0 y = 0 }
+				font = "hoi_16mbs"
+				text = "mbmt_arrow_cumhuriyet_title"
+				maxWidth = 75
+				maxHeight = 35
+				format = center
+			}
+			instantTextBoxType = {
+				name = "cumhuriyet_level"
+				position = { x = 0 y = 35 }
+				font = "hoi_18mbs"
+				text = "mbmt_arrow_cumhuriyet_val"
+				maxWidth = 75
+				maxHeight = 20
+				format = center
+			}
+			buttonType = {
+				name = "mbmt_upgrade_cumhuriyet_click"
+				position = { x = 15 y = 58 }
+				quadTextureSprite = "GFX_decision_generic_political_discourse"
+				pdx_tooltip = "mbmt_upgrade_cumhuriyet_btn_tt"
+				scale = 0.8
+			}
+		}
+
+		# Arrow 2: Milliyetçilik
+		containerWindowType = {
+			name = "arrow_milliyet_box"
+			position = { x = 90 y = 30 }
+			size = { width = 75 height = 85 }
+
+			instantTextBoxType = {
+				name = "milliyet_title"
+				position = { x = 0 y = 0 }
+				font = "hoi_16mbs"
+				text = "mbmt_arrow_milliyet_title"
+				maxWidth = 75
+				maxHeight = 35
+				format = center
+			}
+			instantTextBoxType = {
+				name = "milliyet_level"
+				position = { x = 0 y = 35 }
+				font = "hoi_18mbs"
+				text = "mbmt_arrow_milliyet_val"
+				maxWidth = 75
+				maxHeight = 20
+				format = center
+			}
+			buttonType = {
+				name = "mbmt_upgrade_milliyet_click"
+				position = { x = 15 y = 58 }
+				quadTextureSprite = "GFX_decision_category_military_operation"
+				pdx_tooltip = "mbmt_upgrade_milliyet_btn_tt"
+				scale = 0.8
+			}
+		}
+
+		# Arrow 3: Halkçılık
+		containerWindowType = {
+			name = "arrow_halk_box"
+			position = { x = 170 y = 30 }
+			size = { width = 75 height = 85 }
+
+			instantTextBoxType = {
+				name = "halk_title"
+				position = { x = 0 y = 0 }
+				font = "hoi_16mbs"
+				text = "mbmt_arrow_halk_title"
+				maxWidth = 75
+				maxHeight = 35
+				format = center
+			}
+			instantTextBoxType = {
+				name = "halk_level"
+				position = { x = 0 y = 35 }
+				font = "hoi_18mbs"
+				text = "mbmt_arrow_halk_val"
+				maxWidth = 75
+				maxHeight = 20
+				format = center
+			}
+			buttonType = {
+				name = "mbmt_upgrade_halk_click"
+				position = { x = 15 y = 58 }
+				quadTextureSprite = "GFX_decision_eng_trade_unions_support"
+				pdx_tooltip = "mbmt_upgrade_halk_btn_tt"
+				scale = 0.8
+			}
+		}
+
+		# Arrow 4: Devletçilik
+		containerWindowType = {
+			name = "arrow_devlet_box"
+			position = { x = 250 y = 30 }
+			size = { width = 75 height = 85 }
+
+			instantTextBoxType = {
+				name = "devlet_title"
+				position = { x = 0 y = 0 }
+				font = "hoi_16mbs"
+				text = "mbmt_arrow_devlet_title"
+				maxWidth = 75
+				maxHeight = 35
+				format = center
+			}
+			instantTextBoxType = {
+				name = "devlet_level"
+				position = { x = 0 y = 35 }
+				font = "hoi_18mbs"
+				text = "mbmt_arrow_devlet_val"
+				maxWidth = 75
+				maxHeight = 20
+				format = center
+			}
+			buttonType = {
+				name = "mbmt_upgrade_devlet_click"
+				position = { x = 15 y = 58 }
+				quadTextureSprite = "GFX_decision_generic_industry"
+				pdx_tooltip = "mbmt_upgrade_devlet_btn_tt"
+				scale = 0.8
+			}
+		}
+
+		# Arrow 5: Laiklik
+		containerWindowType = {
+			name = "arrow_laiklik_box"
+			position = { x = 330 y = 30 }
+			size = { width = 75 height = 85 }
+
+			instantTextBoxType = {
+				name = "laiklik_title"
+				position = { x = 0 y = 0 }
+				font = "hoi_16mbs"
+				text = "mbmt_arrow_laiklik_title"
+				maxWidth = 75
+				maxHeight = 35
+				format = center
+			}
+			instantTextBoxType = {
+				name = "laiklik_level"
+				position = { x = 0 y = 35 }
+				font = "hoi_18mbs"
+				text = "mbmt_arrow_laiklik_val"
+				maxWidth = 75
+				maxHeight = 20
+				format = center
+			}
+			buttonType = {
+				name = "mbmt_upgrade_laiklik_click"
+				position = { x = 15 y = 58 }
+				quadTextureSprite = "GFX_decision_generic_operation"
+				pdx_tooltip = "mbmt_upgrade_laiklik_btn_tt"
+				scale = 0.8
+			}
+		}
+
+		# Arrow 6: İnkılapçılık
+		containerWindowType = {
+			name = "arrow_inkilap_box"
+			position = { x = 410 y = 30 }
+			size = { width = 75 height = 85 }
+
+			instantTextBoxType = {
+				name = "inkilap_title"
+				position = { x = 0 y = 0 }
+				font = "hoi_16mbs"
+				text = "mbmt_arrow_inkilap_title"
+				maxWidth = 75
+				maxHeight = 35
+				format = center
+			}
+			instantTextBoxType = {
+				name = "inkilap_level"
+				position = { x = 0 y = 35 }
+				font = "hoi_18mbs"
+				text = "mbmt_arrow_inkilap_val"
+				maxWidth = 75
+				maxHeight = 20
+				format = center
+			}
+			buttonType = {
+				name = "mbmt_upgrade_inkilap_click"
+				position = { x = 15 y = 58 }
+				quadTextureSprite = "GFX_decision_research_for_oil"
+				pdx_tooltip = "mbmt_upgrade_inkilap_btn_tt"
+				scale = 0.8
+			}
+		}
+
+		# Bottom summary
+		instantTextBoxType = {
+			name = "mbmt_six_arrows_footer"
+			position = { x = 15 y = 145 }
+			font = "hoi_16mbs"
+			text = "mbmt_six_arrows_footer_loc"
+			maxWidth = 475
+			maxHeight = 60
+			format = left
+		}
+	}
+
+}

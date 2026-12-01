@@ -1,0 +1,91 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { tag = TUR }
+				recruit_character = TUR_sakir_zumre
+				recruit_character = TUR_mahmut_esat_bozkurt
+				recruit_character = TUR_vecihi_hurkus
+				recruit_character = TUR_sukru_ali_ogel
+				recruit_character = TUR_ihsan_nuri
+				recruit_character = TUR_fakhri_pasha
+				recruit_character = TUR_halil_kut
+				recruit_character = TUR_ruzi_nazar
+				recruit_character = TUR_hazi_aslanov
+				recruit_character = TUR_mehmet_esat_pasha
+				recruit_character = TUR_ali_ihsan_sabis
+
+				# 1934-1935 Historical Soviet Export T-26 Tank Regiment (Lüleburgaz Zırhlı Alayı)
+				if = {
+					limit = { has_dlc = "No Step Back" }
+					create_equipment_variant = {
+						name = "T-26B Türk Tank Taburu"
+						type = light_tank_chassis_1
+						parent_version = 0
+						modules = {
+							main_armament_slot = tank_small_cannon
+							turret_type_slot = tank_light_two_man_tank_turret
+							suspension_type_slot = tank_bogie_suspension
+							armor_type_slot = tank_riveted_armor
+							engine_type_slot = tank_gasoline_engine
+						}
+						upgrades = {
+							tank_armor_upgrade = 1
+							tank_engine_upgrade = 2
+						}
+					}
+					add_equipment_to_stockpile = {
+						type = light_tank_chassis_1
+						variant_name = "T-26B Türk Tank Taburu"
+						amount = 64
+						producer = TUR
+					}
+				}
+				else = {
+					add_equipment_to_stockpile = {
+						type = basic_light_tank
+						amount = 64
+						producer = TUR
+					}
+				}
+
+				# Historical 1. Zırhlı Alay Division Template & Field Deployment
+				division_template = {
+					name = "1. Zırhlı Alay"
+					regiments = {
+						light_armor = { x = 0 y = 0 }
+						light_armor = { x = 0 y = 1 }
+						cavalry = { x = 1 y = 0 }
+						cavalry = { x = 1 y = 1 }
+						motorized = { x = 2 y = 0 }
+					}
+					support = {
+						recon = { x = 0 y = 0 }
+						engineer = { x = 0 y = 1 }
+					}
+				}
+				341 = {
+					create_unit = {
+						division = "name = \"1. Zırhlı Alay (Lüleburgaz)\" division_template = \"1. Zırhlı Alay\" start_experience_factor = 0.35"
+						owner = TUR
+					}
+				}
+
+				# Historical Vecihi Hürkuş Scout/Trainer Plane (By Blood Alone)
+				if = {
+					limit = { has_dlc = "By Blood Alone" }
+					create_equipment_variant = {
+						name = "Vecihi K-VI Keşif ve İrtibat"
+						type = small_plane_airframe_0
+						parent_version = 0
+						modules = {
+							fixed_main_weapon_slot = light_mg_2x
+							engine_type_slot = engine_1_1x
+							special_type_slot_1 = empty
+						}
+					}
+				}
+			}
+		}
+	}
+}
